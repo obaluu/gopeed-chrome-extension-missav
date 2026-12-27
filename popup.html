@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { width: 340px; margin: 0; font: 13px/1.5 system-ui, "Microsoft YaHei", sans-serif; color: #1f2937; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #4f46e5; color: #fff; }
+    header b { font-size: 14px; }
+    header a { color: #c7d2fe; cursor: pointer; text-decoration: none; }
+    section { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+    section:last-of-type { border-bottom: 0; }
+    h3 { margin: 0 0 6px; font-size: 12px; color: #6b7280; font-weight: 600; }
+    button { width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: #4f46e5; color: #fff; font-size: 13px; cursor: pointer; }
+    button:hover { background: #4338ca; }
+    button:disabled { background: #9ca3af; cursor: default; }
+    button.ghost { background: #f3f4f6; color: #374151; margin-top: 6px; }
+    button.ghost:hover { background: #e5e7eb; }
+    .cap { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .cap code { flex: 1; font-size: 11px; word-break: break-all; background: #f9fafb; border-radius: 4px; padding: 4px 6px; }
+    .cap button { width: auto; padding: 5px 10px; font-size: 12px; }
+    input[type=text] { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 12px; margin-bottom: 6px; }
+    #status { padding: 8px 12px; font-size: 12px; display: none; border-top: 1px solid #e5e7eb; white-space: pre-wrap; word-break: break-all; }
+    #status.ok { display: block; background: #ecfdf5; color: #047857; }
+    #status.err { display: block; background: #fef2f2; color: #b91c1c; }
+    .muted { color: #9ca3af; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>MissAV → Gopeed</b>
+    <a id="openOptions">设置</a>
+  </header>
+
+  <section id="secPage">
+    <h3>当前页面</h3>
+    <div id="pageInfo" class="muted">检测中…</div>
+    <button id="btnExtract" style="display:none">解析此页面并发送到 Gopeed</button>
+  </section>
+
+  <section id="secCaptured" style="display:none">
+    <h3>播放器捕获的 m3u8</h3>
+    <div id="capturedList"></div>
+  </section>
+
+  <section>
+    <h3>手动粘贴 m3u8 / 链接</h3>
+    <input type="text" id="pasteUrl" placeholder="https://surrit.com/.../playlist.m3u8" />
+    <button id="btnSend">发送到 Gopeed</button>
+  </section>
+
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

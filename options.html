@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>MissAV → Gopeed 设置</title>
+  <style>
+    body { max-width: 560px; margin: 40px auto; font: 14px/1.6 system-ui, "Microsoft YaHei", sans-serif; color: #1f2937; padding: 0 16px; }
+    h1 { font-size: 18px; } h2 { font-size: 14px; color: #4f46e5; margin-top: 28px; }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    .hint { color: #6b7280; font-size: 12px; margin-top: 3px; }
+    input[type=text], input[type=password] { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; margin-top: 4px; }
+    select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; margin-top: 4px; background: #fff; }
+    .row { display: flex; gap: 10px; margin-top: 18px; align-items: center; }
+    button { padding: 9px 18px; border: 0; border-radius: 6px; background: #4f46e5; color: #fff; font-size: 13px; cursor: pointer; }
+    button.ghost { background: #f3f4f6; color: #374151; }
+    #msg { margin-left: 8px; font-size: 13px; }
+    .ok { color: #047857; } .err { color: #b91c1c; }
+    code { background: #f3f4f6; border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+    ul { padding-left: 18px; color: #4b5563; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>MissAV → Gopeed 设置</h1>
+
+  <h2>远程 Gopeed</h2>
+  <label>服务器地址</label>
+  <input type="text" id="serverUrl" placeholder="http://192.168.1.100:9999" />
+  <div class="hint">Gopeed 桌面端需开启：设置 → 高级 → 通信协议 = TCP，端口默认 9999。填写主机地址即可（无需 /api/v1）。</div>
+
+  <label>API Token（可选）</label>
+  <input type="password" id="token" placeholder="Gopeed 设置 → 高级 → API Token" />
+
+  <h2>请求头（可选，一般保持默认）</h2>
+  <label>CDN Cookie（仅当 HLS 403 时填写）</label>
+  <input type="text" id="cdnCookie" placeholder="cf_clearance=...; __cf_bm=...（取自 surrit.com）" />
+  <div class="hint">通常不需要：扩展发送的跨站请求头（Sec-Fetch-Site: cross-site）即被 CDN 放行。</div>
+
+  <label>User-Agent（默认 Chrome 124）</label>
+  <input type="text" id="ua" placeholder="留空使用默认 Chrome UA" />
+
+  <h2>行为</h2>
+  <label>质量（视频清晰度）</label>
+  <select id="quality">
+    <option value="best">最高画质（默认：探测主清单并选最高码率变体）</option>
+    <option value="lowest">最低画质</option>
+    <option value="2160p">2160p（4K）</option>
+    <option value="1440p">1440p（2K）</option>
+    <option value="1080p">1080p</option>
+    <option value="720p">720p</option>
+    <option value="480p">480p</option>
+    <option value="360p">360p</option>
+  </select>
+  <div class="hint">当视频提供多种分辨率时，从主清单选择对应画质的变体；无精确匹配时自动取最接近的画质。</div>
+
+  <div class="row">
+    <button id="save">保存</button>
+    <button id="test" class="ghost">测试连接</button>
+    <span id="msg"></span>
+  </div>
+
+  <h2>使用方式</h2>
+  <ul>
+    <li>在 <code>missav.ws</code> 视频页点击扩展图标 →「解析此页面并发送到 Gopeed」；</li>
+    <li>或先在页面里播放视频（播放器会加载 m3u8），再打开弹窗从「播放器捕获的 m3u8」列表一键发送；</li>
+    <li>或从 DevTools Network 复制 m3u8 地址，在弹窗中手动粘贴发送；</li>
+    <li>远程 Gopeed 收到任务后用原生 HLS 下载器合并为单个 MP4。</li>
+  </ul>
+
+  <script src="options.js"></script>
+</body>
+</html>

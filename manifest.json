@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "MissAV → Gopeed",
+  "version": "1.1.1",
+  "description": "解析 missav.ws 页面或直接粘贴 m3u8，把 HLS 任务发送到远程 Gopeed 下载（自动合并为 MP4）。",
+  "permissions": ["contextMenus", "storage", "notifications", "scripting", "webRequest"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MissAV → Gopeed"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
